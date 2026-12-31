@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRACKVAULT - Cracked Minecraft Clients</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a09;--panel:#0f1412;--panel2:#131a17;--line:#1e2723;--line2:#2b3a33;--txt:#e9f1ec;--mut:#86988e;--acc:#9dff4f;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 12% -8%,rgba(157,255,79,.1),transparent 60%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+h1,h2,h3,.logo-txt{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em}
+.nav{position:sticky;top:0;z-index:60;background:rgba(8,10,9,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none}
+.logo-mark{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--acc);color:#06120a;font-weight:700;font-size:13px}
+.logo-txt{font-weight:700;letter-spacing:.14em;font-size:15px}.logo-txt b{color:var(--acc)}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:11px}
+.tab{background:none;border:0;color:var(--mut);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:8px;cursor:pointer}
+.tab.active{background:var(--acc);color:#06120a;font-weight:600}
+.hero{padding:60px 0 28px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(157,255,79,.3);background:rgba(157,255,79,.06);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.5vw,58px);line-height:1.03}.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mut);max-width:56ch;margin-top:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:8px 0 24px}
+.search{flex:1;min-width:220px;max-width:360px}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--txt);font:inherit;padding:11px 14px;border-radius:10px;outline:0}
+.search input:focus{border-color:var(--acc)}.count{font-size:12.5px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px;padding-bottom:60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--line2)}.card:hover .card-btn{background:var(--acc);color:#06120a;border-color:var(--acc)}
+.thumb{position:relative;aspect-ratio:16/10;display:grid;place-items:center;border-bottom:1px solid var(--line);background:linear-gradient(140deg,#101815,#0a0e0c)}
+.thumb .ph{font-family:"Space Grotesk";font-weight:700;font-size:21px;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,241,236,.16)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.status{position:absolute;top:9px;left:9px;font-size:10px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;padding:4px 8px;border-radius:5px;background:rgba(157,255,79,.15);color:var(--acc);border:1px solid rgba(157,255,79,.3)}
+.card-body{padding:14px 15px 16px}.card-body h3{font-size:16.5px}
+.meta{font-size:11.5px;color:var(--mut);margin:3px 0 11px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
+.tags span{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:3px 7px;border-radius:5px;background:var(--panel2)}
+.card-btn{width:100%;background:none;border:1px solid var(--line2);color:var(--txt);font:inherit;font-size:12.5px;font-weight:600;padding:9px;border-radius:9px;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px}.modal[hidden]{display:none}
+.modal-back{position:absolute;inset:0;background:rgba(4,6,5,.8)}
+.modal-panel{position:relative;width:100%;max-width:600px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:16px}
+.modal-x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:9px;background:rgba(8,10,9,.8);border:1px solid var(--line2);color:var(--txt);font-size:18px;cursor:pointer}
+.modal-thumb{position:relative;aspect-ratio:16/8;display:grid;place-items:center;background:linear-gradient(140deg,#101815,#0a0e0c);border-bottom:1px solid var(--line)}
+.modal-thumb .ph{font-family:"Space Grotesk";font-weight:700;font-size:26px;letter-spacing:.22em;text-transform:uppercase;color:rgba(233,241,236,.14)}
+.modal-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal-body{padding:22px}.modal-body h2{font-size:24px}.modal-body p.desc{color:var(--mut);margin:14px 0}
+.dl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;gap:8px;font:inherit;font-size:14px;font-weight:600;padding:11px 22px;border-radius:10px;cursor:pointer;text-decoration:none;border:0}
+.btn.primary{background:var(--acc);color:#06120a}
+.dl-note{font-size:11.5px;color:var(--mut);font-family:monospace;word-break:break-all}
+.suggest{padding:56px 0 70px;max-width:760px;margin:0 auto}
+.suggest h1{font-size:clamp(28px,4vw,40px);margin-bottom:12px}.lead{color:var(--mut);margin-bottom:24px}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:12.5px;color:var(--mut)}
+.chat-log{padding:16px;display:flex;flex-direction:column;gap:12px;max-height:440px;overflow-y:auto;min-height:200px}
+.msg{display:flex;gap:10px}
+.av{flex:0 0 30px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--acc);color:#06120a;font-weight:700;font-size:12.5px}
+.msg-body{flex:1;min-width:0}.msg-top{display:flex;gap:8px;align-items:center}
+.msg-name{font-size:12.5px;font-weight:600}.msg-time{font-size:10.5px;color:var(--mut)}
+.msg-text{font-size:14px;color:#cddbd3;white-space:pre-wrap;word-wrap:break-word}
+.vote{background:none;border:1px solid var(--line);color:var(--mut);font:inherit;font-size:10.5px;padding:2px 7px;border-radius:20px;cursor:pointer;margin-top:6px}
+.vote.on{border-color:var(--acc);color:var(--acc)}
+.chat-form{padding:14px;border-top:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;gap:10px}
+.chat-form input,.chat-form textarea{background:var(--bg);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:14px;padding:11px 13px;border-radius:9px;outline:0;width:100%}
+.chat-form textarea{min-height:70px;resize:vertical}
+.chat-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hint{font-size:11.5px;color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:12.5px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--acc);color:#06120a;font-weight:600;padding:11px 20px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.logo-txt{display:none}.hero{padding:40px 0 20px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+<a class="logo" href="#top"><span class="logo-mark">CV</span><span class="logo-txt">CRACK<b>VAULT</b></span></a>
+<nav class="tabs"><button class="tab active" data-tab="clients">Clients</button><button class="tab" data-tab="suggest">Cracked Suggestions</button></nav>
+</div></header>
+
+<main id="view-clients"><div class="wrap">
+<section class="hero" id="top">
+<span class="kicker">12 clients - updated 2026</span>
+<h1>Cracked clients, <em>zero</em> paywalls.</h1>
+<p>Every build here is a cracked release for Minecraft 1.21.x and 26.x on Fabric. Click a card, hit download, drop the jar in your mods folder.</p>
+</section>
+<div class="toolbar">
+<div class="search"><input id="search" type="search" placeholder="Search clients..." autocomplete="off"></div>
+<span class="count" id="count">Showing 12 of 12</span>
+</div>
+<div class="grid" id="grid">
+
+<article class="card" data-name="corz client" data-tags="ghost pvp" data-file="files/corz-client.jar"><div class="thumb"><span class="ph">Corz</span><img src="images/corz.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Corz Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Corz Client is a DonutSMP Fabric client with building, mining, scouting, base-finding and PvP utilities.</p><div class="tags"><span>Ghost</span><span>PvP</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="prestige client" data-tags="ghost pvp" data-file="files/prestige-client.jar"><div class="thumb"><span class="ph">Prestige</span><img src="images/prestige.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Prestige Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Prestige Client is a ghost and PvP client with AutoCrystal, Aim Assist, ESP and Base Finder.</p><div class="tags"><span>Ghost</span><span>PvP</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="echo client" data-tags="pvp combat" data-file="files/echo-client.jar"><div class="thumb"><span class="ph">Echo</span><img src="images/echo.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Echo Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Echo Client is a combat client with aura, reach and movement modules plus a configurable HUD.</p><div class="tags"><span>PvP</span><span>Combat</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="gooba client" data-tags="performance hud" data-file="files/gooba-client.jar"><div class="thumb"><span class="ph">Gooba</span><img src="images/gooba.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Gooba Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Gooba Client focuses on performance, custom HUD elements, visual tweaks and profiles.</p><div class="tags"><span>Performance</span><span>HUD</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="67 client" data-tags="combat render" data-file="files/67-client.jar"><div class="thumb"><span class="ph">67</span><img src="images/67.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>67 Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>67 Client packs 52 combat, render and utility modules including RegionMap and Chunk Finder.</p><div class="tags"><span>Combat</span><span>Render</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="orchard client" data-tags="utility farming" data-file="files/orchard-client.jar"><div class="thumb"><span class="ph">Orchard</span><img src="images/orchard.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Orchard Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Orchard Client is a farming utility client with auto-harvest, replant and macro recording.</p><div class="tags"><span>Utility</span><span>Farming</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="grim client" data-tags="ghost combat" data-file="files/grim-client.jar"><div class="thumb"><span class="ph">Grim</span><img src="images/grim.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Grim Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Grim Client is a ghost client with Scaffold, Aim Assist, Auto Totem, profiles and waypoints.</p><div class="tags"><span>Ghost</span><span>Combat</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="198 macros" data-tags="macro automation" data-file="files/198-macros.jar"><div class="thumb"><span class="ph">198 Macros</span><img src="images/198-macros.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>198 Macros</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>198 Macros chains keybinds into recorded sequences for auto-sell, auto-craft and rotation routines.</p><div class="tags"><span>Macro</span><span>Utility</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="water client" data-tags="render visual" data-file="files/water-client.jar"><div class="thumb"><span class="ph">Water</span><img src="images/water.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Water Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Water Client is a render client with skybox effects, ESP variants, tracers and a HUD editor.</p><div class="tags"><span>Render</span><span>Visual</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="purxiy client" data-tags="pvp ghost" data-file="files/purxiy-client.jar"><div class="thumb"><span class="ph">Purxiy</span><img src="images/purxiy.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Purxiy Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Purxiy Client is a DonutSMP PvP client with aura variants, auto-totem and velocity tuning.</p><div class="tags"><span>PvP</span><span>Ghost</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="clarity client" data-tags="visual hud" data-file="files/clarity-client.jar"><div class="thumb"><span class="ph">Clarity</span><img src="images/clarity.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Clarity Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Clarity Client is a clean visual client with HUD presets, zoom and crosshair modules.</p><div class="tags"><span>Visual</span><span>HUD</span></div><button class="card-btn">View details</button></div></article>
+
+<article class="card" data-name="lamp client" data-tags="utility ghost" data-file="files/lamp-client.jar"><div class="thumb"><span class="ph">Lamp</span><img src="images/lamp.png" alt="" onerror="this.remove()"><span class="status">Undetected</span></div>
+<div class="card-body"><h3>Lamp Client</h3><p class="meta">1.21.x / 26.x - Fabric</p><p class="desc" hidden>Lamp Client is a lightweight utility client with fullbright, storage overlays and coordinates.</p><div class="tags"><span>Utility</span><span>Ghost</span></div><button class="card-btn">View details</button></div></article>
+
+</div></div></main>
+
+<section id="view-suggest" class="wrap" hidden><div class="suggest">
+<h1>Cracked Suggestions</h1><p class="lead">Want a client added? Post it here with the version and why.</p>
+<div class="chat">
+<div class="chat-head"><span>#suggestions - request a client</span><span>open</span></div>
+<div class="chat-log" id="chatLog"></div>
+<form class="chat-form" id="chatForm">
+<input id="chatName" type="text" placeholder="Your name" maxlength="24">
+<textarea id="chatText" placeholder="Client name + version + why..." maxlength="400"></textarea>
+<div class="chat-foot"><span class="hint">Enter to send</span><button class="btn primary" type="submit">Post</button></div>
+</form></div></div></section>
+
+<div class="modal" id="modal" hidden><div class="modal-back" data-close></div>
+<div class="modal-panel"><button class="modal-x" data-close>&times;</button>
+<div class="modal-thumb"><span class="ph" id="mPh"></span></div>
+<div class="modal-body"><h2 id="mTitle"></h2><p class="meta" id="mMeta"></p><p class="desc" id="mDesc"></p><div class="tags" id="mTags"></div>
+<div class="dl-row"><a class="btn primary" id="mDl" download href="#">Download jar</a><span class="dl-note" id="mFile"></span></div>
+</div></div></div>
+<div class="toast" id="toast"></div>
+
+<footer class="wrap"><span>CRACKVAULT - unofficial cracked client library.</span><span><a href="#top">Back to top</a></span></footer>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEY = 'cv_sug_v1', NK = 'cv_name';
+
+  $$('.tab').forEach(function (t) {
+    t.onclick = function () {
+      $$('.tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+      var c = t.dataset.tab === 'clients';
+      $('#view-clients').hidden = !c; $('#view-suggest').hidden = c;
+      scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
+
+  var grid = $('#grid');
+  $('#search').oninput = function (e) {
+    var q = e.target.value.toLowerCase(), n = 0;
+    $$('.card', grid).forEach(function (k) {
+      var hit = !q || (k.dataset.name + ' ' + k.dataset.tags).indexOf(q) > -1;
+      k.style.display = hit ? '' : 'none'; if (hit) n++;
+    });
+    $('#count').textContent = 'Showing ' + n + ' of ' + $$('.card', grid).length;
+  };
+
+  var m = $('#modal'), last = null;
+  function open(k) {
+    last = k;
+    $('#mPh').textContent = $('.ph', k).textContent;
+    $('#mTitle').textContent = $('h3', k).textContent;
+    $('#mMeta').textContent = $('.meta', k).textContent;
+    $('#mDesc').textContent = $('.desc', k).textContent;
+    $('#mTags').innerHTML = $('.tags', k).innerHTML;
+    var o = $('#mImg'); if (o) o.remove();
+    var s = $('img', k);
+    if (s) {
+      var i = document.createElement('img'); i.id = 'mImg'; i.src = s.getAttribute('src');
+      i.onerror = function () { i.remove(); };
+      $('.modal-thumb').appendChild(i);
+    }
+    var f = k.dataset.file, d = $('#mDl');
+    d.href = f; d.setAttribute('download', f.split('/').pop());
+    $('#mFile').textContent = f;
+    m.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function close() { m.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  grid.onclick = function (e) { var k = e.target.closest('.card'); if (k) open(k); };
+  $$('[data-close]').forEach(function (el) { el.onclick = close; });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+  $('#mDl').onclick = function () {
+    var t = $('#toast'); t.textContent = 'Download starting...';
+    t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 2200);
+  };
+
+  var log = $('#chatLog');
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(l) { localStorage.setItem(KEY, JSON.stringify(l.slice(-200))); }
+  function render() {
+    var L = load(); log.innerHTML = '';
+    if (!L.length) { log.innerHTML = '<p class="hint">No suggestions yet - be the first.</p>'; return; }
+    L.forEach(function (x) {
+      var el = document.createElement('div'); el.className = 'msg';
+      var av = document.createElement('div'); av.className = 'av'; av.textContent = x.name.slice(0, 1).toUpperCase();
+      var b = document.createElement('div'); b.className = 'msg-body';
+      var top = document.createElement('div'); top.className = 'msg-top';
+      var nm = document.createElement('span'); nm.className = 'msg-name'; nm.textContent = x.name;
+      var tm = document.createElement('span'); tm.className = 'msg-time';
+      tm.textContent = new Date(x.t).toLocaleString();
+      var tx = document.createElement('div'); tx.className = 'msg-text'; tx.textContent = x.text;
+      var vt = document.createElement('button'); vt.className = 'vote'; vt.dataset.id = x.id;
+      vt.innerHTML = '&#9650; <span>' + (x.votes || 0) + '</span>';
+      top.append(nm, tm); b.append(top, tx, vt); el.append(av, b); log.appendChild(el);
+    });
+    log.scrollTop = log.scrollHeight;
+  }
+  log.onclick = function (e) {
+    var b = e.target.closest('.vote'); if (!b) return;
+    var L = load(), x = L.filter(function (y) { return y.id === b.dataset.id; })[0];
+    if (!x) return;
+    x.votes = (x.votes || 0) + 1; save(L);
+    b.querySelector('span').textContent = x.votes; b.classList.add('on');
+  };
+  $('#chatForm').onsubmit = function (e) {
+    e.preventDefault();
+    var n = ($('#chatName').value || 'anon').trim().slice(0, 24), t = $('#chatText').value.trim();
+    if (!t) return;
+    var L = load();
+    L.push({ id: Math.random().toString(36).slice(2), name: n, text: t, t: Date.now(), votes: 0 });
+    save(L); localStorage.setItem(NK, n); $('#chatText').value = ''; render();
+  };
+  $('#chatText').onkeydown = function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#chatForm').requestSubmit(); }
+  };
+  $('#chatName').value = localStorage.getItem(NK) || '';
+  render();
+})();
+</script>
+</body>
+</html>
