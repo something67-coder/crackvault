@@ -1,11 +1,120 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRACKVAULT — Cracked Minecraft Clients</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a09;--panel:#0f1412;--panel2:#131a17;--line:#1e2723;--line2:#2b3a33;--txt:#e9f1ec;--mut:#86988e;--acc:#9dff4f;--acc-d:#6fcc22;--glow:rgba(157,255,79,.16);--r:14px;--max:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 12% -8%,rgba(157,255,79,.10),transparent 60%),radial-gradient(700px 420px at 88% 4%,rgba(34,197,94,.07),transparent 65%)}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px;position:relative;z-index:1}
+h1,h2,h3,.logo-txt,.num,.stat b{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.nav{position:sticky;top:0;z-index:60;background:rgba(8,10,9,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt)}
+.logo-mark{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(150deg,var(--acc),var(--acc-d));color:#06120a;font-family:'Space Grotesk';font-weight:700;font-size:13px}
+.logo-txt{font-size:15px;font-weight:700;letter-spacing:.14em}
+.logo-txt b{color:var(--acc)}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:11px}
+.tab{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:8px;transition:.18s}
+.tab:hover{color:var(--txt)}
+.tab.active{background:var(--acc);color:#06120a;font-weight:600}
+.hero{padding:64px 0 34px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(157,255,79,.28);background:rgba(157,255,79,.06);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(34px,5.6vw,60px);line-height:1.02;font-weight:700;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mut);max-width:56ch;margin-top:16px;font-size:15.5px}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.stat{font-size:12px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.stat b{display:block;font-size:22px;color:var(--txt);margin-bottom:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 0 26px}
+.search{position:relative;flex:1;min-width:240px;max-width:380px}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:14px;padding:11px 14px 11px 38px;border-radius:10px;outline:none;transition:.18s}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.45}
+.count{font-size:12.5px;color:var(--mut);letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px;padding-bottom:60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.card:hover .card-btn{background:var(--acc);color:#06120a;border-color:var(--acc)}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid var(--line);background:linear-gradient(140deg,#101815,#0a0e0c 70%)}
+.thumb .ph{font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,241,236,.16);text-align:center;padding:0 10px;user-select:none}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.status{position:absolute;top:9px;left:9px;z-index:2;font-size:10px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;padding:4px 8px;border-radius:5px;background:rgba(157,255,79,.14);color:var(--acc);border:1px solid rgba(157,255,79,.3)}
+.num{position:absolute;top:8px;right:11px;z-index:2;font-size:11px;color:rgba(233,241,236,.4);letter-spacing:.1em}
+.card-body{padding:14px 15px 16px}
+.card-body h3{font-size:16.5px;font-weight:600;margin-bottom:3px}
+.meta{font-size:11.5px;color:var(--mut);letter-spacing:.05em;margin-bottom:11px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.tags span{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:3px 7px;border-radius:5px;background:var(--panel2)}
+.card-btn{width:100%;background:transparent;border:1px solid var(--line2);color:var(--txt);font:inherit;font-size:12.5px;font-weight:600;padding:9px;border-radius:9px;cursor:pointer;transition:.18s}
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-back{position:absolute;inset:0;background:rgba(4,6,5,.78);backdrop-filter:blur(6px)}
+.modal-panel{position:relative;width:100%;max-width:620px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.modal-x{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:rgba(8,10,9,.7);border:1px solid var(--line2);color:var(--txt);font-size:18px;cursor:pointer;line-height:1}
+.modal-x:hover{border-color:var(--acc);color:var(--acc)}
+.modal-thumb{position:relative;aspect-ratio:16/8;overflow:hidden;display:grid;place-items:center;background:linear-gradient(140deg,#101815,#0a0e0c);border-bottom:1px solid var(--line)}
+.modal-thumb .ph{font-family:'Space Grotesk';font-weight:700;font-size:26px;letter-spacing:.22em;text-transform:uppercase;color:rgba(233,241,236,.14)}
+.modal-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal-body{padding:22px}
+.modal-body h2{font-size:24px;margin-bottom:5px}
+.modal-body p.desc{color:var(--mut);margin:14px 0 18px;font-size:14.5px}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;padding:11px 22px;border-radius:10px;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:.18s}
+.btn.primary{background:var(--acc);color:#06120a}
+.btn.primary:hover{background:#b3ff7d}
+.dl-note{font-size:11.5px;color:var(--mut);font-family:ui-monospace,monospace;word-break:break-all}
+.suggest{padding:56px 0 70px;max-width:780px;margin:0 auto}
+.suggest h1{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+.suggest>p{color:var(--mut);margin-bottom:26px;max-width:60ch}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:12.5px;color:var(--mut)}
+.chat-head b{color:var(--txt)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.chat-log{padding:16px;display:flex;flex-direction:column;gap:12px;max-height:460px;overflow-y:auto;min-height:220px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.av{flex:0 0 30px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:12.5px;color:#06120a;background:linear-gradient(150deg,var(--acc),var(--acc-d))}
+.msg-body{flex:1;min-width:0}
+.msg-top{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.msg-name{font-size:12.5px;font-weight:600}
+.msg-time{font-size:10.5px;color:var(--mut)}
+.msg-text{font-size:14px;color:#cddbd3;word-wrap:break-word;white-space:pre-wrap}
+.vote{background:transparent;border:1px solid var(--line);color:var(--mut);font:inherit;font-size:10.5px;padding:2px 7px;border-radius:20px;cursor:pointer;display:inline-flex;gap:4px;margin-top:6px}
+.vote.on{background:rgba(157,255,79,.14);border-color:rgba(157,255,79,.4);color:var(--acc)}
+.chat-form{padding:14px;border-top:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;gap:10px}
+.chat-form input,.chat-form textarea{background:var(--bg);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:14px;padding:11px 13px;border-radius:9px;outline:none;width:100%}
+.chat-form textarea{resize:vertical;min-height:74px}
+.chat-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hint{font-size:11.5px;color:var(--mut);margin-top:10px}
+.setup{padding:20px 0 70px}
+.setup h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
+.setup>p{color:var(--mut);margin-bottom:26px;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.step i{font-family:'Space Grotesk';font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--acc)}
+.step h3{font-size:15px;margin:8px 0 6px}
+.step p{font-size:13px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:12.5px}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:var(--mut);text-decoration:none}
+footer a:hover{color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--acc);color:#06120a;font-weight:600;font-size:13.5px;padding:11px 20px;border-radius:10px;z-index:300;opacity:0;pointer-events:none;transition:.22s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.hero{padding:44px 0 26px}.stats{gap:18px}.nav-in{height:58px}.tab{padding:7px 11px;font-size:12.5px}.logo-txt{display:none}}
+</style>
+</head>
+<body>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#top">
-      <span class="logo-mark">CV</span>
-      <span class="logo-txt">CRACK<b>VAULT</b></span>
-    </a>
+    <a class="logo" href="#top"><span class="logo-mark">CV</span><span class="logo-txt">CRACK<b>VAULT</b></span></a>
     <nav class="tabs">
       <button class="tab active" data-tab="clients">Clients</button>
       <button class="tab" data-tab="suggest">Cracked Suggestions</button>
@@ -29,7 +138,7 @@
 
     <div class="toolbar">
       <div class="search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
         <input id="search" type="search" placeholder="Search clients…" autocomplete="off">
       </div>
       <span class="count" id="count">Showing 12 of 12</span>
@@ -37,198 +146,88 @@
 
     <div class="grid" id="grid">
 
-      
       <article class="card" data-name="corz client" data-tags="ghost pvp basefinder" data-file="files/corz-client.jar">
-        <div class="thumb">
-          <span class="ph">Corz</span>
-          <img src="images/corz.png" alt="Corz Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">01</span>
-        </div>
-        <div class="card-body">
-          <h3>Corz Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Corz Client is a DonutSMP-focused Fabric client covering building, mining, scouting, base-finding and PvP utilities. Cracked build — drop the jar into your mods folder and launch the Fabric profile.</p>
-          <div class="tags"><span>Ghost</span><span>PvP</span><span>Base Finder</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Corz</span><img src="images/corz.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">01</span></div>
+        <div class="card-body"><h3>Corz Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Corz Client is a DonutSMP-focused Fabric client covering building, mining, scouting, base-finding and PvP utilities. Cracked build — drop the jar into your mods folder and launch the Fabric profile.</p>
+        <div class="tags"><span>Ghost</span><span>PvP</span><span>Base Finder</span></div><button class="card-btn">View details</button></div>
       </article>
-      
 
       <article class="card" data-name="prestige client" data-tags="ghost pvp crystal" data-file="files/prestige-client.jar">
-        <div class="thumb">
-          <span class="ph">Prestige</span>
-          <img src="images/prestige.png" alt="Prestige Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">02</span>
-        </div>
-        <div class="card-body">
-          <h3>Prestige Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Prestige Client is a modern ghost and PvP client with crystal, sword and mace tooling. Includes AutoCrystal, Aim Assist, ESP and Base Finder. Ships as a Fabric jar.</p>
-          <div class="tags"><span>Ghost</span><span>PvP</span><span>ESP</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Prestige</span><img src="images/prestige.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">02</span></div>
+        <div class="card-body"><h3>Prestige Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Prestige Client is a modern ghost and PvP client with crystal, sword and mace tooling. Includes AutoCrystal, Aim Assist, ESP and Base Finder.</p>
+        <div class="tags"><span>Ghost</span><span>PvP</span><span>ESP</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="echo client" data-tags="pvp combat" data-file="files/echo-client.jar">
-        <div class="thumb">
-          <span class="ph">Echo</span>
-          <img src="images/echo.png" alt="Echo Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">03</span>
-        </div>
-        <div class="card-body">
-          <h3>Echo Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Echo Client is a combat-oriented Fabric client with aura, reach and movement modules tuned for DonutSMP fights. Includes HUD and configurable keybinds.</p>
-          <div class="tags"><span>PvP</span><span>Combat</span><span>HUD</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Echo</span><img src="images/echo.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">03</span></div>
+        <div class="card-body"><h3>Echo Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Echo Client is a combat-oriented Fabric client with aura, reach and movement modules tuned for DonutSMP fights. Includes HUD and configurable keybinds.</p>
+        <div class="tags"><span>PvP</span><span>Combat</span><span>HUD</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="gooba client" data-tags="performance hud visual" data-file="files/gooba-client.jar">
-        <div class="thumb">
-          <span class="ph">Gooba</span>
-          <img src="images/gooba.png" alt="Gooba Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">04</span>
-        </div>
-        <div class="card-body">
-          <h3>Gooba Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Gooba (Goobaa) Client focuses on performance, custom HUD elements, visual tweaks, configuration profiles and utility modules. Lightweight and low on FPS cost.</p>
-          <div class="tags"><span>Performance</span><span>HUD</span><span>Visual</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Gooba</span><img src="images/gooba.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">04</span></div>
+        <div class="card-body"><h3>Gooba Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Gooba (Goobaa) Client focuses on performance, custom HUD elements, visual tweaks, configuration profiles and utility modules.</p>
+        <div class="tags"><span>Performance</span><span>HUD</span><span>Visual</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="67 client" data-tags="combat render utility" data-file="files/67-client.jar">
-        <div class="thumb">
-          <span class="ph">67</span>
-          <img src="images/67.png" alt="67 Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">05</span>
-        </div>
-        <div class="card-body">
-          <h3>67 Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">67 Client packs 52 combat, render, visual and miscellaneous modules including RegionMap, StaffList, Chunk Finder and a configurable HUD with saved keybinds.</p>
-          <div class="tags"><span>Combat</span><span>Render</span><span>Utility</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">67</span><img src="images/67.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">05</span></div>
+        <div class="card-body"><h3>67 Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>67 Client packs 52 combat, render, visual and miscellaneous modules including RegionMap, StaffList, Chunk Finder and a configurable HUD.</p>
+        <div class="tags"><span>Combat</span><span>Render</span><span>Utility</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="orchard client" data-tags="utility farming macro" data-file="files/orchard-client.jar">
-        <div class="thumb">
-          <span class="ph">Orchard</span>
-          <img src="images/orchard.png" alt="Orchard Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">06</span>
-        </div>
-        <div class="card-body">
-          <h3>Orchard Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Orchard Client is a farming and economy utility client with auto-harvest, replant, chest sorting and macro recording for repetitive grinds.</p>
-          <div class="tags"><span>Utility</span><span>Farming</span><span>Macro</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Orchard</span><img src="images/orchard.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">06</span></div>
+        <div class="card-body"><h3>Orchard Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Orchard Client is a farming and economy utility client with auto-harvest, replant, chest sorting and macro recording for repetitive grinds.</p>
+        <div class="tags"><span>Utility</span><span>Farming</span><span>Macro</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="grim client" data-tags="ghost combat movement" data-file="files/grim-client.jar">
-        <div class="thumb">
-          <span class="ph">Grim</span>
-          <img src="images/grim.png" alt="Grim Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">07</span>
-        </div>
-        <div class="card-body">
-          <h3>Grim Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Grim Client is a modern ghost client with combat and movement modules, Scaffold, Aim Assist, Auto Totem, profiles, waypoints and pings.</p>
-          <div class="tags"><span>Ghost</span><span>Combat</span><span>Movement</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Grim</span><img src="images/grim.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">07</span></div>
+        <div class="card-body"><h3>Grim Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Grim Client is a modern ghost client with combat and movement modules, Scaffold, Aim Assist, Auto Totem, profiles, waypoints and pings.</p>
+        <div class="tags"><span>Ghost</span><span>Combat</span><span>Movement</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="198 macros" data-tags="macro automation" data-file="files/198-macros.jar">
-        <div class="thumb">
-          <span class="ph">198 Macros</span>
-          <img src="images/198-macros.png" alt="198 Macros preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">08</span>
-        </div>
-        <div class="card-body">
-          <h3>198 Macros</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">198 Macros is a macro mod built for chaining keybinds into recorded sequences — auto-sell, auto-craft, chat spam and full rotation routines.</p>
-          <div class="tags"><span>Macro</span><span>Automation</span><span>Utility</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">198 Macros</span><img src="images/198-macros.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">08</span></div>
+        <div class="card-body"><h3>198 Macros</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>198 Macros is a macro mod built for chaining keybinds into recorded sequences — auto-sell, auto-craft, chat spam and full rotation routines.</p>
+        <div class="tags"><span>Macro</span><span>Automation</span><span>Utility</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="water client" data-tags="render visual" data-file="files/water-client.jar">
-        <div class="thumb">
-          <span class="ph">Water</span>
-          <img src="images/water.png" alt="Water Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">09</span>
-        </div>
-        <div class="card-body">
-          <h3>Water Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Water Client is a render and visual client with shader-lite effects, custom skyboxes, ESP variants, tracers and a clean drag-and-drop HUD editor.</p>
-          <div class="tags"><span>Render</span><span>Visual</span><span>ESP</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Water</span><img src="images/water.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">09</span></div>
+        <div class="card-body"><h3>Water Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Water Client is a render and visual client with shader-lite effects, custom skyboxes, ESP variants, tracers and a drag-and-drop HUD editor.</p>
+        <div class="tags"><span>Render</span><span>Visual</span><span>ESP</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="purxiy client" data-tags="pvp ghost" data-file="files/purxiy-client.jar">
-        <div class="thumb">
-          <span class="ph">Purxiy</span>
-          <img src="images/purxiy.png" alt="Purxiy Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">10</span>
-        </div>
-        <div class="card-body">
-          <h3>Purxiy Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Purxiy Client is a DonutSMP PvP client with aura variants, auto-totem, velocity tuning and a compact module menu. Built for low-latency fights.</p>
-          <div class="tags"><span>PvP</span><span>Ghost</span><span>Combat</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Purxiy</span><img src="images/purxiy.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">10</span></div>
+        <div class="card-body"><h3>Purxiy Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Purxiy Client is a DonutSMP PvP client with aura variants, auto-totem, velocity tuning and a compact module menu.</p>
+        <div class="tags"><span>PvP</span><span>Ghost</span><span>Combat</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="clarity client" data-tags="visual hud" data-file="files/clarity-client.jar">
-        <div class="thumb">
-          <span class="ph">Clarity</span>
-          <img src="images/clarity.png" alt="Clarity Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">11</span>
-        </div>
-        <div class="card-body">
-          <h3>Clarity Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Clarity Client is a clean visual client with HUD presets, zoom, crosshair and overlay modules. Minimal overhead, made for readable gameplay.</p>
-          <div class="tags"><span>Visual</span><span>HUD</span><span>QoL</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Clarity</span><img src="images/clarity.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">11</span></div>
+        <div class="card-body"><h3>Clarity Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Clarity Client is a clean visual client with HUD presets, zoom, crosshair and overlay modules. Minimal overhead, made for readable gameplay.</p>
+        <div class="tags"><span>Visual</span><span>HUD</span><span>QoL</span></div><button class="card-btn">View details</button></div>
       </article>
 
       <article class="card" data-name="lamp client" data-tags="utility ghost" data-file="files/lamp-client.jar">
-        <div class="thumb">
-          <span class="ph">Lamp</span>
-          <img src="images/lamp.png" alt="Lamp Client preview" loading="lazy">
-          <span class="status">Undetected</span>
-          <span class="num">12</span>
-        </div>
-        <div class="card-body">
-          <h3>Lamp Client</h3>
-          <p class="meta">1.21.x / 26.x · Fabric · jar</p>
-          <p class="desc" hidden="">Lamp Client is a lightweight utility and ghost client with fullbright, storage overlays, coordinates and a slim module list. Good first client.</p>
-          <div class="tags"><span>Utility</span><span>Ghost</span><span>Storage ESP</span></div>
-          <button class="card-btn">View details</button>
-        </div>
+        <div class="thumb"><span class="ph">Lamp</span><img src="images/lamp.png" alt="" loading="lazy" onerror="this.remove()"><span class="status">Undetected</span><span class="num">12</span></div>
+        <div class="card-body"><h3>Lamp Client</h3><p class="meta">1.21.x / 26.x · Fabric · jar</p>
+        <p class="desc" hidden>Lamp Client is a lightweight utility and ghost client with fullbright, storage overlays, coordinates and a slim module list. Good first client.</p>
+        <div class="tags"><span>Utility</span><span>Ghost</span><span>Storage ESP</span></div><button class="card-btn">View details</button></div>
       </article>
 
     </div>
@@ -239,7 +238,7 @@
       <h2>Installed in four steps.</h2>
       <p>Use one client at a time and match the Minecraft version to the build.</p>
       <div class="steps">
-        <div class="step"><i>01</i><h3>Install Fabric</h3><p>Run the official Fabric installer for your exact 1.21.x or 26.x version and create a profile.</p></div>
+        <div class="step"><i>01</i><h3>Install Fabric</h3><p>Run the official Fabric installer for your exact version and create a profile.</p></div>
         <div class="step"><i>02</i><h3>Add Fabric API</h3><p>Put the matching Fabric API jar in your mods folder.</p></div>
         <div class="step"><i>03</i><h3>Add the client</h3><p>Download from a card and move the jar into the same folder.</p></div>
         <div class="step"><i>04</i><h3>Launch</h3><p>Start the Fabric profile. Most menus open with Right Shift.</p></div>
@@ -248,44 +247,32 @@
   </div>
 </main>
 
-<section id="view-suggest" class="wrap" hidden="">
+<section id="view-suggest" class="wrap" hidden>
   <div class="suggest">
     <h1>Cracked Suggestions</h1>
     <p>Want a client added? Post it here. Name the client, the version and why it should go up. Most-requested get added first.</p>
-
     <div class="chat">
-      <div class="chat-head">
-        <span><b>#suggestions</b> — request a client</span>
-        <span class="live"><span class="dot"></span>open</span>
-      </div>
+      <div class="chat-head"><span><b>#suggestions</b> — request a client</span><span class="live"><span class="dot"></span>open</span></div>
       <div class="chat-log" id="chatLog"></div>
       <form class="chat-form" id="chatForm">
         <input id="chatName" type="text" placeholder="Your name" maxlength="24" autocomplete="off">
         <textarea id="chatText" placeholder="Client name + version + why…" maxlength="400"></textarea>
-        <div class="chat-foot">
-          <span class="hint">Enter to send · Shift+Enter for a new line</span>
-          <button class="btn primary" type="submit">Post</button>
-        </div>
+        <div class="chat-foot"><span class="hint">Enter to send · Shift+Enter for a new line</span><button class="btn primary" type="submit">Post</button></div>
       </form>
     </div>
-    <p class="hint">Messages save in your browser. For a shared board, paste a webhook URL into the CONFIG block in app.js.</p>
+    <p class="hint">Messages save in your browser. For a shared board, paste a webhook URL into the CONFIG line in the script below.</p>
   </div>
 </section>
 
-<div class="modal" id="modal" hidden="">
-  <div class="modal-back" data-close=""></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-back" data-close></div>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <button class="modal-x" data-close="" aria-label="Close">×</button>
+    <button class="modal-x" data-close aria-label="Close">&times;</button>
     <div class="modal-thumb"><span class="ph" id="mPh"></span></div>
     <div class="modal-body">
-      <h2 id="mTitle"></h2>
-      <p class="meta" id="mMeta"></p>
-      <p class="desc" id="mDesc"></p>
+      <h2 id="mTitle"></h2><p class="meta" id="mMeta"></p><p class="desc" id="mDesc"></p>
       <div class="tags" id="mTags"></div>
-      <div class="dl-row">
-        <a class="btn primary" id="mDl" download="" href="#">Download jar</a>
-        <span class="dl-note" id="mFile"></span>
-      </div>
+      <div class="dl-row"><a class="btn primary" id="mDl" download href="#">Download jar</a><span class="dl-note" id="mFile"></span></div>
     </div>
   </div>
 </div>
@@ -295,8 +282,103 @@
 <footer>
   <div class="wrap foot-in">
     <span>© <span id="yr"></span> CRACKVAULT — unofficial cracked client library.</span>
-    <span>Not affiliated with Mojang, Microsoft or the client developers. <a href="#top">Back to top ↑</a></span>
+    <span>Not affiliated with Mojang, Microsoft or client developers. <a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
 
+<script>
+const CONFIG = { webhook: "" };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+$$('.t
+   ab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  const c = t.dataset.tab === 'clients';
+  $('#view-clients').hidden = !c;
+  $('#view-suggest').hidden = c;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+
+const grid = $('#grid');
+$('#search').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  let n = 0;
+  $$('.card', grid).forEach(card => {
+    const hit = !q || (card.dataset.name + ' ' + card.dataset.tags).includes(q);
+    card.style.display = hit ? '' : 'none';
+    if (hit) n++;
+  });
+  $('#count').textContent = `Showing ${n} of ${$$('.card', grid).length}`;
+});
+
+const modal = $('#modal');
+let lastFocus = null;
+function openModal(card) {
+  lastFocus = card;
+  $('#mPh').textContent = $('.ph', card).textContent;
+  $('#mTitle').textContent = $('h3', card).textContent;
+  $('#mMeta').textContent = $('.meta', card).textContent;
+  $('#mDesc').textContent = $('.desc', card).textContent;
+  $('#mTags').innerHTML = $('.tags', card).innerHTML;
+  const old = $('#mImg'); if (old) old.remove();
+  const src = $('img', card);
+  if (src) {
+    const img = document.createElement('img');
+    img.id = 'mImg'; img.src = src.getAttribute('src');
+    img.onerror = () => img.remove();
+    $('.modal-thumb').appendChild(img);
+  }
+  const f = card.dataset.file, dl = $('#mDl');
+  dl.href = f; dl.setAttribute('download', f.split('/').pop());
+  $('#mFile').textContent = f;
+  modal.hidden = false; document.body.style.overflow = 'hidden'; $('.modal-x').focus();
+}
+function closeModal() { modal.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openModal(c); });
+$$('[data-close]').forEach(el => el.addEventListener('click', closeModal));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+$('#mDl').addEventListener('click', () => {
+  const t = $('#toast'); t.textContent = 'Download starting…'; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200);
+});
+
+const KEY = 'cv_sug_v1', NK = 'cv_name', log = $('#chatLog');
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+const save = l => localStorage.setItem(KEY, JSON.stringify(l.slice(-200)));
+function render() {
+  const list = load(); log.innerHTML = '';
+  if (!list.length) { log.innerHTML = '<p class="hint" style="margin:auto;text-align:center">No suggestions yet — be the first.</p>'; return; }
+  list.forEach(m => {
+    const el = document.createElement('div'); el.className = 'msg';
+    el.innerHTML = `<div class="av"></div><div class="msg-body"><div class="msg-top"><span class="msg-name"></span><span class="msg-time">${new Date(m.t).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span></div><div class="msg-text"></div><button class="vote" data-id="${m.id}">▲ <span>${m.votes || 0}</span></button></div>`;
+    $('.av', el).textContent = m.name.slice(0, 1).toUpperCase();
+    $('.msg-name', el).textContent = m.name;
+    $('.msg-text', el).textContent = m.text;
+    log.appendChild(el);
+  });
+  log.scrollTop = log.scrollHeight;
+}
+log.addEventListener('click', e => {
+  const b = e.target.closest('.vote'); if (!b) return;
+  const list = load(), m = list.find(x => x.id === b.dataset.id); if (!m) return;
+  m.votes = (m.votes || 0) + 1; save(list);
+  b.querySelector('span').textContent = m.votes; b.classList.add('on');
+});
+$('#chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = ($('#chatName').value || 'anon').trim().slice(0, 24), text = $('#chatText').value.trim();
+  if (!text) return;
+  const list = load();
+  list.push({ id: Math.random().toString(36).slice(2), name, text, t: Date.now(), votes: 0 });
+  save(list); localStorage.setItem(NK, name); $('#chatText').value = ''; render();
+  if (CONFIG.webhook) fetch(CONFIG.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `**${name}** suggested: ${text}` }) }).catch(() => {});
+});
+$('#chatText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#chatForm').requestSubmit(); } });
+$('#chatName').value = localStorage.getItem(NK) || '';
+$('#yr').textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
